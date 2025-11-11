@@ -1,0 +1,15 @@
+<section id="certificates" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+        <h3 class="text-3xl font-extrabold text-gray-900 sm:text-4xl" ng-bind="title"></h3>
+        <p class="mt-4 text-xl text-gray-500" ng-bind="description"></p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div ng-repeat="c in certificates" class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-start hover:scale-[1.02] transition duration-300 border-l-4" ng-class="$index === 0 ? 'border-secondary' : 'border-primary'">
+            <h4 class="text-xl font-bold text-gray-900">{{c.title}}</h4>
+            <p class="text-sm text-gray-600 mt-1">{{c.org}}</p>
+            <p class="text-xs text-secondary font-medium mt-2">Issued: {{c.date}}</p>
+            <a ng-href="{{c.link}}" target="_blank" class="mt-4 text-primary text-sm font-semibold hover:text-indigo-700 transition duration-300">View Credential &rarr;</a>
+        </div>
+    </div>
+</section>

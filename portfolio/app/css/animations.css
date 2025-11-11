@@ -1,0 +1,101 @@
+/* Animation classes */
+.fade-in {
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+}
+
+/* Notification animations */
+.notification-enter {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.notification-enter.notification-enter-active {
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.notification-leave {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.notification-leave.notification-leave-active {
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.3s ease-in, opacity 0.3s ease-in;
+}
+
+.fade-in.ng-enter {
+    opacity: 0;
+}
+
+.fade-in.ng-enter.ng-enter-active {
+    opacity: 1;
+}
+
+.slide-up {
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.5s ease-out;
+}
+
+.slide-up.ng-enter {
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.slide-up.ng-enter.ng-enter-active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Skill card animation */
+.skill-card.ng-enter {
+    transform: scale(0.8);
+    opacity: 0;
+    transition: all 0.3s ease-out;
+}
+
+.skill-card.ng-enter.ng-enter-active {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Section transitions */
+.section-transition.ng-enter {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.5s ease-out;
+}
+
+.section-transition.ng-enter.ng-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header animation */
+.header-animate {
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Hover animations */
+.hover-scale {
+    transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}

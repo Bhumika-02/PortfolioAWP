@@ -1,0 +1,20 @@
+<section id="education" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gray-100">
+    <div class="text-center mb-12">
+        <h3 class="text-3xl font-extrabold text-gray-900 sm:text-4xl" ng-bind="educationTitle"></h3>
+        <p class="mt-4 text-xl text-gray-500" ng-bind="educationIntro"></p>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto">
+        <div class="border-l-4 border-primary space-y-12">
+            <div class="relative pl-10" ng-repeat="item in items">
+                <div class="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full ring-4 ring-indigo-200"></div>
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <p class="text-sm font-semibold text-primary uppercase" ng-bind="item.period"></p>
+                    <h4 class="mt-1 text-2xl font-bold text-gray-900" ng-bind="item.degree"></h4>
+                    <p class="text-lg text-gray-700" ng-bind="item.institute"></p>
+                    <p class="text-gray-500 mt-2" ng-bind="item.notes"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

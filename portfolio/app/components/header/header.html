@@ -1,0 +1,41 @@
+<header ng-controller="HeaderController" id="header" class="header-bg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+            <div class="flex justify-start lg:w-0 lg:flex-1">
+                <a href="#/" class="text-2xl font-bold text-primary hover:text-indigo-700 transition duration-300">
+                    Bhumika Gurjar
+                </a>
+            </div>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#/" ng-class="{'text-primary': isActive('/')}" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">About</a>
+                <a href="#/skills" ng-class="{'text-primary': isActive('/skills')}" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">Skills</a>
+                <a href="#/education" ng-class="{'text-primary': isActive('/education')}" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">Education</a>
+                <a href="#/certificates" ng-class="{'text-primary': isActive('/certificates')}" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">Certificates</a>
+                <a href="#/hobbies" ng-class="{'text-primary': isActive('/hobbies')}" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">Hobbies</a>
+                <a href="#/contact" ng-class="{'bg-emerald-600': isActive('/contact')}" class="text-base font-medium text-white bg-secondary px-4 py-2 rounded-full shadow-md hover:bg-emerald-600 transition duration-300">Contact</a>
+            </nav>
+            <!-- Mobile Menu Button -->
+            <div class="-mr-2 -my-2 md:hidden">
+                <button ng-click="toggleMobileMenu()" id="mobile-menu-btn" type="button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary" ng-attr-aria-expanded="{{isMobileMenuOpen}}">
+                    <span class="sr-only">Open menu</span>
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden" ng-class="{'opacity-100 max-h-screen': isMobileMenuOpen, 'opacity-0 max-h-0': !isMobileMenuOpen}" ng-style="{'transition': 'all 0.3s ease-in-out'}">
+        <div class="pt-2 pb-3 space-y-1 px-2 sm:px-3">
+            <a href="#/" ng-click="closeMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium" ng-class="{'bg-gray-50': isActive('/')}">About</a>
+            <a href="#/skills" ng-click="closeMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium" ng-class="{'bg-gray-50': isActive('/skills')}">Skills</a>
+            <a href="#/education" ng-click="closeMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium" ng-class="{'bg-gray-50': isActive('/education')}">Education</a>
+            <a href="#/certificates" ng-click="closeMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium" ng-class="{'bg-gray-50': isActive('/certificates')}">Certificates</a>
+            <a href="#/hobbies" ng-click="closeMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium" ng-class="{'bg-gray-50': isActive('/hobbies')}">Hobbies</a>
+            <a href="#/contact" ng-click="closeMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-secondary mt-2 text-center">Contact</a>
+        </div>
+    </div>
+</header>

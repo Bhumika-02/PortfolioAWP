@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="portfolioApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhumika Gurjar - Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Angular Dependencies -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#4f46e5', // Indigo-600
+                        'secondary': '#10b981', // Emerald-500
+                        'dark-bg': '#1f2937', // Gray-800
+                        'light-bg': '#f3f4f6', // Gray-100
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Custom Scripts -->
+    <script src="app/app.js"></script>
+    <!-- Load Controllers -->
+    <script src="app/components/header/headerController.js"></script>
+    <script src="app/components/about/aboutController.js"></script>
+    <script src="app/components/skills/skillsController.js"></script>
+    <script src="app/components/education/educationController.js"></script>
+    <script src="app/components/certificates/certificatesController.js"></script>
+    <script src="app/components/hobbies/hobbiesController.js"></script>
+    <script src="app/components/contact/contactController.js"></script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="app/css/animations.css">
+    <style>
+        /* Import the Inter font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Smooth scrolling for internal links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Style for the fixed header */
+        .header-bg {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        /* Mobile menu specific styling */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+
+    </style>
+</head>
+
+<body class="font-sans bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="header-bg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="#home" class="text-2xl font-bold text-primary hover:text-indigo-700 transition duration-300">
+                        Bhumika Gurjar
+                    </a>
+                </div>
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">About</a>
+                    <a href="#skills" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">Skills</a>
+                    <a href="#education" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">Education</a>
+                    <a href="#certificates" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">Certificates</a>
+                    <a href="#hobbies" class="text-base font-medium text-gray-500 hover:text-primary transition duration-300">Hobbies</a>
+                    <a href="#contact" class="text-base font-medium text-white bg-secondary px-4 py-2 rounded-full shadow-md hover:bg-emerald-600 transition duration-300">Contact</a>
+                </nav>
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 -my-2 md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary" aria-expanded="false">
+                        <span class="sr-only">Open menu</span>
+                        <!-- Heroicon menu -->
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="md:hidden opacity-0 max-h-0 overflow-hidden bg-white">
+            <div class="pt-2 pb-3 space-y-1 px-2 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" onclick="closeMobileMenu()">About</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" onclick="closeMobileMenu()">Skills</a>
+                <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" onclick="closeMobileMenu()">Education</a>
+                <a href="#certificates" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" onclick="closeMobileMenu()">Certificates</a>
+                <a href="#hobbies" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" onclick="closeMobileMenu()">Hobbies</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-secondary mt-2 text-center" onclick="closeMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto">
+        
+        <!-- 1. Personal Details / About Me Section -->
+        <section id="about" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-light-bg rounded-b-2xl shadow-xl">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <div class="lg:w-1/2 order-2 lg:order-1">
+                    <span class="text-xl font-semibold text-secondary">Hello, I'm</span>
+                    <h1 class="mt-2 text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900">
+                        Bhumika Gurjar
+                    </h1>
+                    <h2 class="mt-3 text-2xl text-primary font-medium">3rd Year Engineering Student</h2>
+                    <p class="mt-6 text-lg text-gray-600 max-w-lg">
+                        Hey there! I’m Bhumika, a curious mind exploring the intersection of AI, Blockchain, and Cloud Computing.
+I love building smart systems, learning new technologies, and turning ideas into meaningful solutions.
+With a blend of creativity, logic, and ambition — I’m on a mission to engineer innovations that make a real difference.
+                    </p>
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-primary hover:bg-indigo-700 transition duration-300">
+                            Get In Touch
+                        </a>
+                        <a href="#skills" class="inline-flex items-center justify-center px-6 py-3 border border-primary text-base font-medium rounded-full shadow-sm text-primary bg-white hover:bg-indigo-50 transition duration-300">
+                            View Skills
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center order-1 lg:order-2">
+                    <!-- Placeholder Profile Image -->
+                    <img class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover shadow-2xl border-4 border-white transform hover:scale-105 transition duration-500 ease-in-out"
+                         src="images/profile picture (3).jpg"
+                         alt="Bhumika Gurjar Profile Picture"
+                         onerror="this.src='https://placehold.co/400x400/4f46e5/ffffff?text=Profile+Pic'"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Skills Section -->
+        <section id="skills" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Technical Skills</h3>
+                <p class="mt-4 text-xl text-gray-500">A snapshot of the technologies I work with regularly.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Skill Card: Frontend -->
+                <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-primary">
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Frontend</h4>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>&#x2022; React, Vue.js</li>
+                        <li>&#x2022; JavaScript (ES6+), TypeScript</li>
+                        <li>&#x2022; HTML5, CSS3, Tailwind CSS</li>
+                        <li>&#x2022; Responsive Design</li>
+                    </ul>
+                </div>
+                <!-- Skill Card: Backend -->
+                <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-secondary">
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Backend</h4>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>&#x2022; Node.js, Express</li>
+                        <li>&#x2022; Python, Django/Flask</li>
+                    </ul>
+                </div>
+                <!-- Skill Card: Database -->
+                <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-yellow-500">
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Database</h4>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>&#x2022; MongoDB (NoSQL)</li>
+                        <li>&#x2022; PostgreSQL, MySQL (SQL)</li>
+                    </ul>
+                </div>
+                <!-- Skill Card: Tools & DevOps -->
+                <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-red-500">
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Tools & DevOps</h4>
+                    <ul class="space-y-2 text-gray-600 text-sm">
+                        <li>&#x2022; Git, GitHub/GitLab</li>
+                        <li>&#x2022; Docker, Kubernetes Basics</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Education Section -->
+        <section id="education" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gray-100">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Educational Background</h3>
+                <p class="mt-4 text-xl text-gray-500">My academic journey and qualifications.</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Timeline container -->
+                <div class="border-l-4 border-primary space-y-12">
+                    
+                    <!-- Education Item 1 -->
+                    <div class="relative pl-10">
+                        <div class="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full ring-4 ring-indigo-200"></div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                            <p class="text-sm font-semibold text-primary uppercase">2024 - 2027</p>
+                            <h4 class="mt-1 text-2xl font-bold text-gray-900">Bachelor of Technology in Computer Science</h4>
+                            <p class="text-lg text-gray-700">Pimpri Chinchwad University (PCU)</p>
+                            <p class="text-gray-500 mt-2">Specialization in Software Engineering.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Education Item 2 -->
+                    <div class="relative pl-10">
+                        <div class="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full ring-4 ring-indigo-200"></div>
+                        <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                            <p class="text-sm font-semibold text-primary uppercase">2020 - 2022</p>
+                            <h4 class="mt-1 text-2xl font-bold text-gray-900">High School(Science Stream)</h4>
+                            <p class="text-lg text-gray-700">St. John's Higher Secondary School</p>
+                            <p class="text-gray-500 mt-2">Achieved 95% overall score. Active participation in Coding Club and Science Fair.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Certificates Section -->
+        <section id="certificates" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Certifications</h3>
+                <p class="mt-4 text-xl text-gray-500">Professional training and continuous learning.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Certificate 1 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-start hover:scale-[1.02] transition duration-300 border-l-4 border-secondary">
+                    <h4 class="text-xl font-bold text-gray-900">Red Hat Application Development</h4>
+                    <p class="text-sm text-gray-600 mt-1">Red Hat</p>
+                    <p class="text-xs text-secondary font-medium mt-2">Issued: July 16, 2025</p>
+                    <a href="images/CourseAttendance20250716-27-whtgr9 (1)_page-0001.jpg" target="_blank" class="mt-4 text-primary text-sm font-semibold hover:text-indigo-700 transition duration-300">
+                        View Credential &rarr;
+                    </a>
+                </div>
+                <!-- Certificate 2 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-start hover:scale-[1.02] transition duration-300 border-l-4 border-primary">
+                    <h4 class="text-xl font-bold text-gray-900">Blockchain</h4>
+                    <p class="text-sm text-gray-600 mt-1">e University at Buffalo Computer Science and Engineering</p>
+                    <p class="text-xs text-primary font-medium mt-2">Issued: Jul 29, 2025</p>
+                    <a href="images/blockchain_page-0001.jpg" target="_blank" class="mt-4 text-primary text-sm font-semibold hover:text-indigo-700 transition duration-300">
+                        View Credential &rarr;
+                    </a>
+                </div>
+                <!-- Certificate 3 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-start hover:scale-[1.02] transition duration-300 border-l-4 border-secondary">
+                    <h4 class="text-xl font-bold text-gray-900">Software Engineering</h4>
+                    <p class="text-sm text-gray-600 mt-1">The Hong Kong University of Science and Technology</p>
+                    <p class="text-xs text-secondary font-medium mt-2">Issued: Jul 29, 2025</p>
+                    <a href="images/SE CERTI_page-0001.jpg" target="_blank" class="mt-4 text-primary text-sm font-semibold hover:text-indigo-700 transition duration-300">
+                        View Credential &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Hobbies Section (with images) -->
+        <section id="hobbies" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gray-100">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">My Hobbies & Interests</h3>
+                <p class="mt-4 text-xl text-gray-500">What I do when I'm not coding.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Hobby Card 1: Photography -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                    <img class="w-full h-48 object-cover" 
+                         src="data:image/jpeg;base64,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" 
+                         alt="Hobby: Landscape Photography"
+                         onerror="this.src='https://placehold.co/600x400/10b981/ffffff?text=Photography'"
+                    >
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Landscape Photography</h4>
+                        <p class="text-gray-600 text-sm">
+                            Capturing the beauty of nature and urban landscapes helps me see the world from different perspectives.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Hobby Card 2: Hiking -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                    <img class="w-full h-48 object-cover" 
+                         src="https://www.5starclinicltd.com/wp-content/uploads/2022/06/hiking.png" 
+                         alt="Hobby: Mountain Hiking"
+                         onerror="this.src='https://placehold.co/600x400/4f46e5/ffffff?text=Hiking'"
+                    >
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Mountain Hiking</h4>
+                        <p class="text-gray-600 text-sm">
+                            I enjoy challenging myself with long treks, clearing my mind, and enjoying the great outdoors.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Hobby Card 3: Reading (Sci-Fi) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                    <img class="w-full h-48 object-cover" 
+                         src="https://www.wea.org.uk/sites/default/files/styles/social_large/public/2024-07/wea_benefits_of_reading_0.png?h=649207e0&itok=K4ByAMyw" 
+                         alt="Hobby: Science Fiction Reading"
+                         onerror="this.src='https://placehold.co/600x400/f59e0b/ffffff?text=Reading'"
+                    >
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-900 mb-2">Reading</h4>
+                        <p class="text-gray-600 text-sm">
+                            Exploring complex narratives and speculative technologies in classic and modern sci-fi novels.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    <!-- 6. Contact Us Section (inlined) -->
+    <section id="contact" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white" aria-labelledby="contact-heading">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-8">
+                <h3 id="contact-heading" class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Contact Me</h3>
+                <p class="mt-4 text-lg text-gray-500">Have a project or question? Send a message — I’d love to hear from you.</p>
+            </div>
+
+            <div class="bg-light-bg p-8 rounded-2xl shadow-lg">
+                <form id="contact-form" class="space-y-6" novalidate>
+                    <!-- Honeypot to reduce spam -->
+                    <input type="text" name="hp_name" style="display:none" tabindex="-1" autocomplete="off">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="block">
+                            <span class="text-sm font-medium text-gray-700">Full name</span>
+                            <input id="contact-name" name="name" type="text" required
+                                         class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                                         placeholder="Your name">
+                        </label>
+                        
+                        <label class="block">
+                            <span class="text-sm font-medium text-gray-700">Subject</span>
+                            <input id="contact-subject" name="subject" type="text" required
+                                         class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                                         placeholder="Subject">
+                        </label>
+
+                        <label class="block">
+                            <span class="text-sm font-medium text-gray-700">Email address</span>
+                            <input id="contact-email" name="email" type="email" required
+                                         class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                                         placeholder="you@example.com">
+                        </label>
+                    </div>
+                    
+                    <label class="block">
+                        <span class="text-sm font-medium text-gray-700">Message</span>
+                        <textarea id="contact-message" name="message" rows="6" required
+                                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary"
+                                            placeholder="Write your message..."></textarea>
+                    </label>
+
+                    <div class="flex items-center justify-between space-x-4">
+                        <button type="submit"
+                                        class="inline-flex items-center justify-center px-6 py-3 bg-primary text-white rounded-full shadow hover:bg-indigo-700 transition">
+                            Send Message
+                        </button>
+
+                        <div id="contact-status" role="status" class="text-sm text-gray-600"></div>
+                    </div>
+
+                    <p class="text-xs text-gray-500 mt-2">By sending you agree to be contacted. This form uses a placeholder endpoint — replace with your API endpoint in the script below.</p>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                const form = document.getElementById('contact-form');
+                const statusEl = document.getElementById('contact-status');
+
+                function setStatus(text, ok) {
+                    statusEl.textContent = text;
+                    statusEl.classList.toggle('text-green-600', !!ok);
+                    statusEl.classList.toggle('text-red-600', !ok);
+                }
+
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    // Basic client-side validation
+                    const name = document.getElementById('contact-name').value.trim();
+                    const email = document.getElementById('contact-email').value.trim();
+                    const subject = document.getElementById('contact-subject').value.trim();
+                    const message = document.getElementById('contact-message').value.trim();
+
+                    if (!name || !email || !subject || !message) {
+                        setStatus('Please fill in all required fields.', false);
+                        return;
+                    }
+
+                    // Simple email check
+                    if (!/^\S+@\S+\.\S+$/.test(email)) {
+                        setStatus('Please enter a valid email address.', false);
+                        return;
+                    }
+
+                    // Honeypot check (should be empty)
+                    const hp = form.querySelector('input[name="hp_name"]').value;
+                    if (hp) {
+                        // Bot detected — silently fail
+                        setStatus('Message sent. Thank you!', true);
+                        form.reset();
+                        return;
+                    }
+
+                    // Frontend-only: simulate send (no backend)
+                    setStatus('Message sent locally.', true);
+                    console.log('Contact form (simulated):', { name, email, subject, message });
+                    form.reset();
+                }, { passive: false });
+            })();
+        </script>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Bhumika Gurjar. All rights reserved. | Built with HTML, Tailwind CSS & Angular JS.</p>
+            <div class="mt-4 flex justify-center space-x-6">
+                <!-- Social Links (Placeholder) -->
+                <a href="https://www.linkedin.com/in/bhumika-gurjar-16a8a9211" class="text-gray-400 hover:text-primary transition duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <!-- LinkedIn Icon -->
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.541-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/Bhumika-max89" class="text-gray-400 hover:text-primary transition duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <!-- GitHub Icon -->
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.418 2.865 8.18 6.83 9.504.5.092.682-.217.682-.483 0-.237-.008-.88-.014-1.745-2.78.61-3.37-1.34-3.37-1.34-.454-1.157-1.11-1.464-1.11-1.464-.908-.618.069-.607.069-.607 1.004.07 1.531 1.032 1.531 1.032.892 1.53 2.34 1.087 2.91.832.092-.647.35-1.087.632-1.334-2.22-.252-4.555-1.116-4.555-4.94 0-1.09.39-1.984 1.03-2.684-.104-.253-.448-1.272.097-2.646 0 0 .84-.27 2.75 1.025A9.52 9.52 0 0112 6.647c.803.003 1.605.105 2.378.308 1.91-1.295 2.747-1.025 2.747-1.025.546 1.373.202 2.39.098 2.646.64.7 1.028 1.594 1.028 2.684 0 3.834-2.338 4.681-4.562 4.935.356.307.675.917.675 1.848 0 1.334-.012 2.41-.012 2.73 0 .267.172.576.687.478C20.14 20.198 23 16.435 23 12.017 23 6.484 18.522 2 13 2h-1z" clip-rule="evenodd"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggling -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            function toggleMobileMenu() {
+                const isOpen = mobileMenu.classList.toggle('open');
+                if (isOpen) {
+                    mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+                    mobileMenu.style.opacity = '1';
+                } else {
+                    mobileMenu.style.maxHeight = '0';
+                    mobileMenu.style.opacity = '0';
+                }
+            }
+            
+            // Function to close the menu, useful for link clicks
+            window.closeMobileMenu = function() {
+                if (mobileMenu.classList.contains('open')) {
+                    toggleMobileMenu();
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+            // Add smooth scrolling to all internal links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // Only prevent default if it's a section link, not for social links or external links
+                    if (this.getAttribute('href').length > 1) {
+                         e.preventDefault();
+                         document.querySelector(this.getAttribute('href')).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        // Close mobile menu if open
+                        closeMobileMenu();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
